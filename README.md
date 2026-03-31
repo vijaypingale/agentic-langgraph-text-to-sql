@@ -1,4 +1,4 @@
-# Mortgage Risk Early Warning – Agentic AI (NL → SQL → Results)
+# Mortgage Risk Early Warning – Agentic AI (Natual Language → SQL → Results)
 
 This PoC provides a chat-based analytics assistant for a mortgage risk dataset.
 
