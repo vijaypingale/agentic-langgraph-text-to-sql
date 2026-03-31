@@ -1,0 +1,66 @@
+2️⃣ Start MCP Server (FastAPI – Port 9000)
+python -m uvicorn mcp_server.server:app --host 127.0.0.1 --port 9000 --reload
+
+
+✔ Verify:
+
+Browser → http://127.0.0.1:9000/docs
+
+3️⃣ Test MCP Server (Optional but recommended)
+irm -Method POST http://127.0.0.1:9000/query_postgres_select `
+  -ContentType "application/json" `
+  -Body (@{query="SELECT 1 as ok"} | ConvertTo-Json)
+
+
+Expected response:
+
+{ "ok": 1 }
+
+4️⃣ Start Backend API (FastAPI – Port 8000)
+python -m uvicorn src.api.fastapi_app:app --host 127.0.0.1 --port 8000 --reload
+
+
+✔ Verify:
+
+Browser → http://127.0.0.1:8000/docs
+
+5️⃣ Test Backend /chat Endpoint
+
+Swagger request body:
+
+{
+  "session_id": "test-session-1",
+  "message": "Run SELECT 1"
+}
+
+Command to run run ui
+streamlit run src/ui/streamlit_app.py
+
+# Terminal 1: MCP Server
+.venv\Scripts\activate
+python -m mcp_server.server
+
+# Terminal 2: FastAPI Backend  
+.venv\Scripts\activate
+uvicorn src.api.fastapi_app:app --reload --port 8000
+
+# Terminal 3: Streamlit UI
+.venv\Scripts\activate
+streamlit run src/ui/streamlit_app.py
+
+# Environment
+.venv\Scripts\activate
+pip install uvicorn
+pip install -r .\requirements.txt
+
+## MCP Server
+python -m uvicorn mcp_server.server:app --host 127.0.0.1 --port 9000 --reload
+Verify: Browser → http://127.0.0.1:9000/docs
+
+
+## FastAPI
+python -m uvicorn src.api.fastapi_app:app --host 127.0.0.1 --port 8000 --reload
+Verify: Browser → http://127.0.0.1:8000/docs
+
+## UI
+streamlit run src/ui/streamlit_app.py
